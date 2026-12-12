@@ -1,8 +1,8 @@
 import './dialog.css'
 import 'solid-ui/components/button'
+import 'solid-ui/components/spinner'
 import { html, render } from 'lit-html'
 import { closeIcon } from '../icons-svg/profileIcons'
-import { createSpinner } from './spinner'
 import { formatDisplayError } from '../utils/errorDisplay'
 
 /* Copied from issue-pane, minor typescript adjustments */
@@ -510,7 +510,7 @@ function updateSavingUI (dialog: HTMLDialogElement, submitLabel: string, isSavin
   if (isSaving) {
     render(html`
       <div class="modal__saving-indicator inline-flex-row justify-center" aria-live="polite" aria-label="Saving changes">
-        ${createSpinner()}
+        <solid-ui-spinner label="Saving..."></solid-ui-spinner>
       </div>
     `, elements.savingOverlay)
   } else {
