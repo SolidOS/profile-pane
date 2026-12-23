@@ -24,7 +24,7 @@ function sanitizeProjectFieldValue(value: string): string {
   return sanitizeTextValue(value)
 }
 
-function isValidProjectUrl(value: string): boolean {
+export function isValidProjectUrl(value: string): boolean {
   const text = sanitizeProjectFieldValue(value)
   if (!text) return false
 
@@ -32,7 +32,7 @@ function isValidProjectUrl(value: string): boolean {
     const parsed = new URL(text)
     return (
       parsed.protocol === 'https:' &&
-      parsed.pathname === '/profile/card' &&
+      parsed.pathname.endsWith('/profile/card') &&
       parsed.hash === '#me'
     )
   } catch {
